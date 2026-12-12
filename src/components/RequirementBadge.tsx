@@ -461,7 +461,14 @@ function RenderMdContent({ content }: { content: string }): ReactNode {
 
 /* ──── Badge component ──── */
 
-export function RequirementBadge({
+const SHOW_REQUIREMENT_BADGES = false;
+
+export function RequirementBadge(props: RequirementBadgeProps) {
+  if (!SHOW_REQUIREMENT_BADGES) return null;
+  return <RequirementBadgeInner {...props} />;
+}
+
+function RequirementBadgeInner({
   req,
   sectionSelector,
   index = 0,
